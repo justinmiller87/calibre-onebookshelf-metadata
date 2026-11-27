@@ -17,6 +17,7 @@ Each plugin is independent and specialized for its specific site, allowing you t
 | **Pathfinder Infinite** | Pathfinder Infinite Metadata | `pathfinderinfinite` |
 | **Starfinder Infinite** | Starfinder Infinite Metadata | `starfinderinfinite` |
 | **Storytellers Vault** | Storytellers Vault Metadata | `storytellersvault` |
+| **Pegasus Digital** | Pegasus Digital Metadata | `pegasusdigital` |
 
 ## Installation
 
@@ -81,6 +82,7 @@ Look at the product's URL in your browser. The ID is the number immediately foll
 | **Pathfinder Infinite** | `pathfinderinfinite` | `pathfinderinfinite:66666` |
 | **Starfinder Infinite** | `starfinderinfinite` | `starfinderinfinite:77777` |
 | **Storytellers Vault** | `storytellersvault` | `storytellersvault:88888` |
+| **Pegasus Digital** | `pegasusdigital` | `pegasusdigital:99999` |
 
 ## Troubleshooting
 
