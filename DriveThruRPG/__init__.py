@@ -298,6 +298,21 @@ class DriveThruRPGSource(Source):
 
     def download_cover(self, log, result_queue, abort, title=None, authors=None, identifiers={}, timeout=30, get_best_cover=False):
         cached_url = self.get_cached_cover_url(identifiers)
+        if not cached_url:
+            log.info('No cached cover found, running identify to find it...')
+            id_queue = Queue()
+            self.identify(log, id_queue, abort, title=title, authors=authors, identifiers=identifiers, timeout=timeout)
+            if abort.is_set():
+                return
+            while True:
+                try:
+                    mi = id_queue.get_nowait()
+                except Empty:
+                    break
+                cached_url = self.get_cached_cover_url(mi.identifiers)
+                if cached_url:
+                    break
+
         if cached_url:
             log.info(f"Downloading cover from: {cached_url}")
             try:
@@ -307,9 +322,7 @@ class DriveThruRPGSource(Source):
             except Exception as e:
                 log.error(f'Failed to download cover from {cached_url}: {e}')
         else:
-            log.info('No cached cover found, running identify to find it...')
-            # Could re-run identify here or skip
-            pass
+            log.info('No cover found after running identify.')
 
     def get_cached_cover_url(self, identifiers):
         # Check our temp cache
